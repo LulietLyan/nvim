@@ -1,46 +1,67 @@
+-- Clipboard integration for local editors and remote terminal sessions.
+-- Local copy/paste uses the OS provider. When Neovim runs over SSH without a
+-- provider, OSC 52 sends yanks to the terminal clipboard. Paste from another
+-- app remains the terminal's native paste input, which works on desktop and iOS.
 return {
-  "ojroques/nvim-osc52",
-  config = function()
-    local osc52 = require("osc52")
-    osc52.setup({
-      max_length = 0, -- 不限制长度
-      silent = false,
-      trim = false,
-      -- This is harmless for direct SSH sessions and makes copying work when
-      -- the user later opens Neovim inside tmux on the server.
-      tmux_passthrough = true,
-    })
+  {
+    "ojroques/nvim-osc52",
+    event = "VeryLazy",
+    config = function()
+      local osc52 = require("osc52")
+      osc52.setup({
+        max_length = 0,
+        silent = true,
+        trim = false,
+        tmux_passthrough = true,
+      })
 
-    local function copy(lines, _)
-      osc52.copy(table.concat(lines, "\n"))
-    end
-
-    -- OSC 52 is a write-only bridge on most terminal/iPad clients: Neovim can
-    -- send copied text out, but it cannot ask the client for its clipboard.
-    -- Keep the latest local clipboard value available for `"+p`; external
-    -- iPad paste is handled by the terminal's native paste input (see the
-    -- insert/terminal mappings in config.keymaps).
-    local function paste()
-      local value = vim.fn.getreg("+")
-      if value == "" then
-        value = vim.fn.getreg("*")
+      local function has_system_clipboard()
+        local pairs = {
+          { "wl-copy", "wl-paste" },
+          { "xclip", "xclip" },
+          { "xsel", "xsel" },
+          { "pbcopy", "pbpaste" },
+          { "win32yank.exe", "win32yank.exe" },
+          { "powershell.exe", "powershell.exe" },
+          { "pwsh", "pwsh" },
+          { "termux-clipboard-set", "termux-clipboard-get" },
+        }
+        for _, pair in ipairs(pairs) do
+          if vim.fn.executable(pair[1]) == 1 and vim.fn.executable(pair[2]) == 1 then
+            return true
+          end
+        end
+        return false
       end
-      return { vim.fn.split(value, "\n", true), vim.fn.getregtype("+") }
-    end
 
-    vim.g.clipboard = {
-      name = "OSC 52",
-      copy = { ["+"] = copy, ["*"] = copy },
-      paste = { ["+"] = paste, ["*"] = paste },
-    }
+      if not has_system_clipboard() then
+        local function copy(lines)
+          osc52.copy(table.concat(lines, "\n"))
+        end
 
-    -- Normal yanks also go to the local clipboard when editing over SSH.
-    local function copy_yank()
-      if vim.v.event.operator == "y" then
-        osc52.copy_register(vim.v.event.regname ~= "" and vim.v.event.regname or "+")
+        local function paste()
+          local value = vim.fn.getreg("+")
+          if value == "" then
+            value = vim.fn.getreg("*")
+          end
+          return { vim.fn.split(value, "\n", true), vim.fn.getregtype("+") }
+        end
+
+        vim.g.clipboard = {
+          name = "OSC 52",
+          copy = { ["+"] = copy, ["*"] = copy },
+          paste = { ["+"] = paste, ["*"] = paste },
+        }
       end
-    end
 
-    vim.api.nvim_create_autocmd("TextYankPost", { callback = copy_yank })
-  end,
+      vim.api.nvim_create_autocmd("TextYankPost", {
+        group = vim.api.nvim_create_augroup("osc52_clipboard", { clear = true }),
+        callback = function()
+          if vim.v.event.operator == "y" then
+            osc52.copy_register(vim.v.event.regname ~= "" and vim.v.event.regname or '"')
+          end
+        end,
+      })
+    end,
+  },
 }
