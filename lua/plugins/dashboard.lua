@@ -1,18 +1,34 @@
 return {
     "nvimdev/dashboard-nvim",
     lazy = false, -- As https://github.com/nvimdev/dashboard-nvim/pull/450, dashboard-nvim shouldn't be lazy-loaded to properly handle stdin.
+    init = function()
+        local function set_header_color()
+            -- Official VS Code blue
+            vim.api.nvim_set_hl(0, "DashboardHeader", { fg = "#007ACC", bold = true })
+        end
+        vim.api.nvim_create_autocmd("ColorScheme", {
+            group = vim.api.nvim_create_augroup("dashboard_vscode_logo", { clear = true }),
+            callback = set_header_color,
+        })
+        set_header_color()
+    end,
     opts = function()
+        -- ASCII from official simple-icons Visual Studio Code SVG (compact)
         local logo = [[
-  ██╗   ██╗███████╗ ██████╗ ██████╗ ██████╗ ███████╗
-██║   ██║██╔════╝██╔════╝██╔═══██╗██╔══██╗██╔════╝
-██║   ██║███████╗██║     ██║   ██║██║  ██║█████╗  
-╚██╗ ██╔╝╚════██║██║     ██║   ██║██║  ██║██╔══╝  
- ╚████╔╝ ███████║╚██████╗╚██████╔╝██████╔╝███████╗
-  ╚═══╝  ╚══════╝ ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝
-                                                  
-  ]]
+              ▄▄▄▄
+            ▄███████▄▄
+          ▄███████████
+▄███▄   ▄██████▀██████
+ ▀██████████▀   ██████
+   ███████      ██████
+ ▄██████████▄   ██████
+▀███▀   ▀██████▄██████
+          ▀███████████
+            ▀███████▀▀
+              ▀▀▀▀
+]]
 
-        logo = string.rep("\n", 8) .. logo .. "\n\n"
+        logo = string.rep("\n", 6) .. logo .. "\n"
 
         local opts = {
             theme = "doom",
