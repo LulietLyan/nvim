@@ -1,354 +1,127 @@
-<img src="./image/line-neon.gif" width=100%><br>
-
-<div id="user-content-toc">
-  <ul align="center">
-    <summary><h1 style="display: inline-block"><b>🌠 My NeoVim Configuration</b></h1></summary>
-    <a href="https://github.com/LulietLyan/nvim"><strong>查看文档 »</strong></a>
-    <br />
-    <a href="https://github.com/LulietLyan/nvim">演示</a>
-    &middot;
-    <a href="https://github.com/LulietLyan/nvim/issues/new?labels=bug&template=bug-report---.md">Bugs</a>
-    &middot;
-    <a href="https://github.com/LulietLyan/nvim/issues/new?labels=enhancement&template=feature-request---.md">特性</a>
-  </ul>
+<div align="center">
+  <img src="./image/line-neon.gif" width="100%" alt="neon divider" />
+  <h1><span style="color:#61AFEF">▰ NeoVim</span> <span style="color:#C678DD">·</span> <span style="color:#98C379">键位手册</span></h1>
+  <p>一套以原生 Vim 操作为核心、兼顾桌面与移动终端的 LazyVim 配置。</p>
+  <p>
+    <img src="https://img.shields.io/badge/Neovim-0.11%2B-57A143?style=flat-square&logo=neovim" alt="Neovim 0.11+" />
+    <img src="https://img.shields.io/badge/clipboard-native%20%2B%20OSC52-61AFEF?style=flat-square" alt="native clipboard and OSC52" />
+    <img src="https://img.shields.io/badge/which--key-enabled-C678DD?style=flat-square" alt="which-key enabled" />
+  </p>
+  <img src="./image/line-neon.gif" width="100%" alt="neon divider" />
 </div>
 
-<p align="center"> 
-    <img src="https://img.shields.io/github/followers/LulietLyan?label=Followers&style=for-the-badge&color=purple"alt="github follow"/>
-    <img src="https://img.shields.io/github/stars/LulietLyan/nvim?label=Stars&style=for-the-badge"
-    alt="github repo stars" >
-    <img src="https://img.shields.io/github/contributors/LulietLyan/nvim?style=for-the-badge&logoColor=%23985684"
-    alt="contributors" >
-    <img src="https://img.shields.io/github/issues-pr/LulietLyan/nvim?style=for-the-badge&color=%23985684"
-    alt="issues-pr" >
-    <img src="https://img.shields.io/github/issues/LulietLyan/nvim?style=for-the-badge&color=%23777777" 
-    alt="issues" >
-    <img src="https://img.shields.io/github/forks/LulietLyan/nvim?style=for-the-badge&color=%23187777" 
-    alt="forks" >
-    <img src="https://img.shields.io/badge/Contributions-Welcome-%23028745?style=for-the-badge&labelColor=%23b08f42"
-    alt="contribution"/>
-    <img src="https://img.shields.io/badge/Star-IfYouLike-%23067897?style=for-the-badge&labelColor=%23879078"
-    alt="star"/>
-    <img src="https://img.shields.io/github/license/LulietLyan/nvim?style=for-the-badge"
-    alt="license" >
-</p>
-
-<p align="center"> 
-<a href="https://github.com/LulietLyan/nvim"><img src="./image/SYSU.svg" height=50pt alt="lulietlyan" /></a>
-<a href="https://github.com/LulietLyan/nvim"><img src="./image/NSCC-GZ.svg" height=50pt alt="lulietlyan" /></a>
-</p>
-
-<img src="./image/line-neon.gif" width=100%><br>
-
-# 📕 目录
-- [📕 目录](#-目录)
-- [🤔 项目背景](#-项目背景)
-  - [设计理念](#设计理念)
-  - [核心特性](#核心特性)
-- [😋 快速上手指南](#-快速上手指南)
-  - [系统要求](#系统要求)
-  - [安装步骤](#安装步骤)
-  - [配置说明](#配置说明)
-- [🔧 插件配置](#-插件配置)
-  - [LSP 语言服务器](#lsp-语言服务器)
-  - [代码格式化](#代码格式化)
-  - [文件管理](#文件管理)
-  - [界面美化](#界面美化)
-- [⌨️ 快捷键说明](#️-快捷键说明)
-  - [Windows 风格快捷键](#windows-风格快捷键)
-  - [LSP 相关快捷键](#lsp-相关快捷键)
-  - [文件操作快捷键](#文件操作快捷键)
-- [🎨 主题配置](#-主题配置)
-- [❓ 待办事项](#-待办事项)
-- [🤝 代码贡献](#-代码贡献)
-  - [代码贡献人员](#代码贡献人员)
-
-
-# 🤔 项目背景
-
-这是一个基于 [LazyVim](https://github.com/LazyVim/LazyVim) 的现代化 NeoVim 配置，专为中文用户优化，提供了完整的开发环境配置。该配置集成了众多优秀的插件，为开发者提供了高效、美观的代码编辑体验。
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-## 设计理念
-
-- **开箱即用**: 无需复杂配置，克隆即可使用
-- **性能优先**: 基于 LazyVim 的懒加载机制，启动速度快
-- **中文友好**: 针对中文用户习惯优化的快捷键和界面
-- **模块化设计**: 插件配置清晰分离，易于维护和定制
-- **跨平台兼容**: 支持 Windows、macOS 和 Linux 系统
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-## 核心特性
-
-- 🚀 **快速启动**: 基于 LazyVim 的懒加载，启动时间 < 100ms
-- 🎨 **美观界面**: 集成 Dashboard、状态栏、语法高亮等
-- 🔧 **智能补全**: 支持多种语言的 LSP 和代码补全
-- 📝 **自动格式化**: 保存时自动格式化代码
-- 💾 **自动保存**: 智能自动保存，防止数据丢失
-- 🔍 **强大搜索**: 基于 Telescope 的文件和内容搜索
-- 🎯 **精准导航**: 支持文件树、符号跳转、定义跳转等
-- 🐛 **调试支持**: 集成 DAP 调试器
-- 📊 **Git 集成**: 内置 Git 状态显示和操作
-- 🎪 **主题丰富**: 支持多种颜色主题
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-# 😋 快速上手指南
-
-## 系统要求
-
-- **NeoVim**: 版本 >= 0.9.0
-- **Git**: 用于克隆仓库和插件管理
-- **Node.js**: 版本 >= 16.0.0 (用于某些 LSP 服务器)
-- **Python**: 版本 >= 3.8 (用于 Python 开发)
-- **系统**: Windows 10+, macOS 10.15+, 或 Linux
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-## 安装步骤
-
-### 1. 备份现有配置
-
-```bash
-# 如果已有 NeoVim 配置，请先备份
-mv ~/.config/nvim ~/.config/nvim.backup
-```
+## 使用方式
+
+- `<Space>` 是 `<leader>`，所有自定义操作都从这个前缀开始。
+- 配置保留 Vim 的 Normal、Insert、Visual、Command 和 Terminal 模式边界。
+- 按下前缀后稍等片刻，`which-key.nvim` 会显示下一步可用命令。按 `<Space>wk` 可以随时查看完整菜单。
+- 复制与粘贴使用 Vim 原生寄存器和终端自身的手势，避免编辑器抢占桌面、远程终端和 iOS 的组合键。
+
+## 快捷键
+
+### 自定义主菜单
+
+| 按键 | 模式 | 操作 |
+| --- | --- | --- |
+| `<Space>e` | Normal | 打开或关闭文件树 |
+| `<Space>ot` | Normal / Terminal | 打开或隐藏底部终端 |
+| `<Space>os` | Normal | 保存当前文件 |
+| `<Space>oq` | Normal | 关闭当前缓冲区 |
+| `<Space>oQ` | Normal | 退出 Neovim |
+| `<Space>on` | Normal | 新建空缓冲区 |
+| `<Space>ff` | Normal | 查找文件 |
+| `<Space>fg` | Normal | 全局搜索文本 |
+| `<Space>fr` | Normal | 打开最近文件 |
+| `<Space>fc` | Normal | 搜索并执行命令 |
+| `<Space>wk` | Normal | 查看所有快捷键 |
+| `<Space>wK` | Normal | 查看 `<leader>` 菜单 |
+
+### Vim 原生编辑
+
+| 按键 | 操作 |
+| --- | --- |
+| `i` / `a` / `o` | 在光标处、光标后、下一行进入插入模式 |
+| `v` / `V` / `<Ctrl-v>` | 字符、行、块选择 |
+| `y` / `yy` | 复制选择内容或当前行 |
+| `d` / `dd` | 删除选择内容或当前行 |
+| `p` / `P` | 在光标后或前粘贴 |
+| `u` / `<Ctrl-r>` | 撤销 / 重做 |
+| `.` | 重复上一次修改 |
+| `gcc` / `gc` | 注释当前行或选中内容 |
+| `>` / `<` | 增加或减少缩进，Visual 模式下保留选区 |
+| `/` / `n` / `N` | 搜索、下一个、上一个匹配 |
+| `gg` / `G` | 文件开头 / 文件结尾 |
+| `0` / `^` / `$` | 行首、首个非空字符、行尾 |
+| `H` / `M` / `L` | 屏幕顶部、中部、底部 |
+| `zz` / `zt` / `zb` | 将光标置于屏幕中部、顶部、底部 |
+
+### 系统剪贴板
+
+| 按键或动作 | 结果 |
+| --- | --- |
+| `"+y` / `"+yy` | 复制选区或当前行到系统剪贴板 |
+| `"+p` / `"+P` | 从系统剪贴板粘贴 |
+| `"*y` / `"*p` | 使用 X11 primary selection |
+| 终端原生复制 | 将 Neovim 内容带到其他应用 |
+| 终端原生粘贴 | 将 Windows、macOS、iOS 或其他应用内容输入 Neovim |
+
+本机存在系统 clipboard provider 时直接使用系统剪贴板。SSH 或无 provider 的终端会用 OSC 52 发送复制内容，支持 iTerm2、Kitty、WezTerm、Windows Terminal、iOS 终端等支持 OSC 52 的客户端。终端原生粘贴由客户端注入输入，适用于桌面、远程和移动终端。
+
+### 窗口、缓冲区与终端
+
+| 按键 | 操作 |
+| --- | --- |
+| `<Ctrl-w>h/j/k/l` | 在窗口之间移动 |
+| `<Ctrl-w>s` / `<Ctrl-w>v` | 水平 / 垂直分割窗口 |
+| `<Ctrl-w>q` | 关闭当前窗口 |
+| `]b` / `[b` | 下一个 / 上一个缓冲区 |
+| `<Space>ot` | 显示或隐藏内置终端 |
+| `<Esc>`（终端模式） | 返回 Terminal 的 Normal 模式 |
+
+### LSP 与诊断
+
+| 按键 | 操作 |
+| --- | --- |
+| `gd` | 跳转到定义 |
+| `gr` | 查看引用 |
+| `gI` | 跳转到实现 |
+| `K` | 查看悬浮文档 |
+| `<Space>ca` | 代码操作 |
+| `<Space>cr` | 重命名符号 |
+| `<Space>cf` | 格式化当前文件 |
+| `<Space>xx` | 打开或关闭诊断列表 |
+| `<Space>xw` | 查看工作区诊断 |
+| `<Space>xd` | 查看当前文件诊断 |
+| `]d` / `[d` | 下一个 / 上一个诊断 |
+| `]t` / `[t` | 下一个 / 上一个 TODO |
+
+### 搜索、Git 与工具
+
+| 按键 | 操作 |
+| --- | --- |
+| `<Space>sg` | 搜索当前项目字符串 |
+| `<Space>ss` | 搜索文档符号 |
+| `<Space>sw` | 搜索光标下单词 |
+| `<Space>gb` | Git blame |
+| `<Space>gd` | 查看 Git diff |
+| `<Space>gf` | 查看当前文件 Git diff |
+| `<Space>gg` | 打开 Lazygit（若已安装） |
+| `<Space>mp` | Markdown 预览 |
+| `gP` | 搜索并打开 PDF |
+| `gC` | 打开 Codex 终端 |
+
+## 提示窗口
 
-### 2. 克隆配置
+`which-key.nvim` 会在 Normal、Visual、Operator-pending 和 Terminal 模式识别前缀。常用前缀包括 `<Space>f`（查找）、`<Space>s`（搜索与环绕）、`<Space>c`（代码）、`<Space>x`（诊断）和 `<Space>o`（打开与文件）。
 
-```bash
-# 克隆到 NeoVim 配置目录
-git clone https://github.com/LulietLyan/nvim.git ~/.config/nvim
-```
+## 文件位置
 
-### 3. 启动 NeoVim
+- `init.lua` 负责启动配置。
+- `lua/config/options.lua` 保存编辑器选项。
+- `lua/config/keymaps.lua` 保存少量自定义快捷键。
+- `lua/plugins/` 保存插件声明与必要配置。
+- `lazy-lock.json` 固定插件版本，联网后可由 lazy.nvim 安全检查更新。
 
-```bash
-# 启动 NeoVim，插件会自动安装
-nvim
-```
-
-### 4. 等待插件安装
-
-首次启动时，LazyVim 会自动安装所有插件，请耐心等待安装完成。
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-## 配置说明
-
-### 配置文件结构
-
-```
-~/.config/nvim/
-├── init.lua              # 主入口文件
-├── lazy-lock.json        # 插件版本锁定
-├── lua/
-│   ├── config/           # 基础配置
-│   │   ├── options.lua   # 编辑器选项
-│   │   ├── keymaps.lua   # 快捷键配置
-│   │   ├── autocmds.lua  # 自动命令
-│   │   └── lazy.lua      # LazyVim 配置
-│   └── plugins/          # 插件配置
-│       ├── colorscheme.lua    # 主题配置
-│       ├── lsp.lua            # LSP 配置
-│       ├── telescope.lua      # 文件搜索
-│       ├── formatting.lua     # 代码格式化
-│       ├── autosave.lua       # 自动保存
-│       └── ...               # 其他插件
-```
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-# 🔧 插件配置
-
-## LSP 语言服务器
-
-配置支持多种编程语言的 LSP 服务器：
-
-- **Lua**: lua_ls
-- **Python**: pyright
-- **JavaScript/TypeScript**: tsserver
-- **Rust**: rust-analyzer
-- **Go**: gopls
-- **C/C++**: clangd
-- **Java**: jdtls
-
-### 安装 LSP 服务器
-
-```bash
-# 在 NeoVim 中运行
-:Mason
-# 选择需要安装的 LSP 服务器
-```
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-## 代码格式化
-
-支持多种语言的自动格式化：
-
-- **Python**: black, isort
-- **JavaScript/TypeScript**: prettier
-- **Lua**: stylua
-- **Rust**: rustfmt
-- **Go**: gofmt, goimports
-- **C/C++**: clang-format
-- **LaTeX**: latexindent
-
-### 格式化快捷键
-
-- `<leader>cf`: 手动格式化当前文件
-- 保存时自动格式化（可配置）
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-## 文件管理
-
-- **Telescope**: 强大的文件搜索和内容搜索
-- **Diffview**: Git 差异查看
-- **Trouble**: 诊断信息显示
-- **Outline**: 代码大纲
-
-### 文件操作快捷键
-
-- `<leader>ff`: 查找文件
-- `<leader>fg`: 全局搜索
-- `<leader>fb`: 查找缓冲区
-- `<leader>fh`: 查找帮助
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-## 界面美化
-
-- **Dashboard**: 启动界面
-- **Lualine**: 状态栏
-- **Bufferline**: 标签栏
-- **Indent-blankline**: 缩进线
-- **Treesitter**: 语法高亮
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-# ⌨️ 快捷键说明
-
-## Windows 风格快捷键
-
-为了提供熟悉的编辑体验，配置了 Windows 风格的快捷键：
-
-### 基础编辑
-- `Ctrl+C`: 复制到系统剪贴板
-- `Ctrl+V`: 从系统剪贴板粘贴
-- `Ctrl+X`: 剪切到系统剪贴板
-- `Ctrl+A`: 全选
-- `Ctrl+Z`: 撤销
-- `Ctrl+Y`: 重做
-- `Ctrl+S`: 保存文件
-- `Ctrl+O`: 打开文件
-- `Ctrl+N`: 新建文件
-- `Ctrl+W`: 关闭窗口
-- `Ctrl+Q`: 退出
-
-### 导航
-- `Home`: 行首
-- `End`: 行尾
-- `Ctrl+Home`: 文件开头
-- `Ctrl+End`: 文件结尾
-- `Page Up/Down`: 翻页
-
-### 搜索替换
-- `Ctrl+F`: 查找
-- `Ctrl+H`: 查找替换
-- `F3`: 查找下一个
-- `Shift+F3`: 查找上一个
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-## LSP 相关快捷键
-
-- `F12`: 跳转到定义
-- `F2`: 重命名符号
-- `Ctrl+Shift+P`: 命令面板
-- `Ctrl+Shift+F`: 全局搜索
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-## 文件操作快捷键
-
-- `<leader>ff`: 查找文件
-- `<leader>fg`: 全局搜索
-- `<leader>fb`: 查找缓冲区
-- `<leader>fr`: 最近文件
-- `<leader>fc`: 配置文件
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-# 🎨 主题配置
-
-当前配置使用 `torte` 主题，您可以通过以下方式更改主题：
-
-### 更改主题
-
-编辑 `lua/plugins/colorscheme.lua` 文件：
-
-```lua
-return {
-    "LazyVim/LazyVim",
-    opts = {
-        colorscheme = "tokyonight", -- 或其他主题名称
-    },
-}
-```
-
-### 支持的主题
-
-- `torte` (默认)
-- `tokyonight`
-- `catppuccin`
-- `onedark`
-- `gruvbox`
-- 更多主题请参考 LazyVim 文档
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-# ❓ 待办事项
-
-- [ ] 添加更多编程语言的 LSP 配置
-- [ ] 优化启动性能
-- [ ] 添加更多主题选项
-- [ ] 完善调试配置
-- [ ] 添加更多代码片段
-- [ ] 优化中文输入法支持
-- [ ] 添加更多 Git 集成功能
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-# 🤝 代码贡献
-
-欢迎提交 Issue 和 Pull Request 来改进这个配置！
-
-### 贡献指南
-
-1. Fork 本仓库
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 打开 Pull Request
-
-### 报告问题
-
-如果您遇到问题，请：
-
-1. 检查 [Issues](https://github.com/LulietLyan/nvim/issues) 是否已有类似问题
-2. 提供详细的错误信息和复现步骤
-3. 包含您的系统信息和 NeoVim 版本
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
-
-## 代码贡献人员
-
-<a href="https://github.com/LulietLyan/nvim/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=LulietLyan/nvim" alt="contrib.rocks image" />
-</a>
-
-<p align="right">(<a href="#readme-top">返回顶部</a>)</p>
+<div align="center">
+  <sub>Native Vim · Clear prompts · Portable clipboard</sub>
+</div>
