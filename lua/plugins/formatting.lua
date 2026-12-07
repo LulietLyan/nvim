@@ -4,18 +4,6 @@
 return {
   {
     "stevearc/conform.nvim",
-    event = { "BufWritePre" },
-    cmd = { "ConformInfo" },
-    keys = {
-      {
-        "<leader>cf",
-        function()
-          require("conform").format({ async = true, lsp_fallback = true })
-        end,
-        mode = "",
-        desc = "格式化代码",
-      },
-    },
     opts = {
       formatters_by_ft = {
         lua = { "stylua" },
@@ -47,7 +35,9 @@ return {
         -- LaTeX 格式化
         tex = { "latexindent" },
         -- 其他文件类型
-        ["*"] = { "codespell" },
+        ["*"] = function(bufnr)
+          return require("conform").get_formatter_info("codespell", bufnr).available and { "codespell" } or {}
+        end,
       },
       formatters = {
         ["clang-format"] = {
