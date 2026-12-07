@@ -27,13 +27,5 @@ return {
       },
       app_server = { show_reasoning = false },
     },
-    keys = {
-      { "gC", "<cmd>Codex<cr>", desc = "Codex: terminal" },
-      { "gX", "<cmd>CodexSend<cr>", mode = "v", desc = "Codex: send selection" },
-      { "gA", "<cmd>CodexAdd<cr>", desc = "Codex: add file" },
-      { "gK", "<cmd>CodexChat<cr>", desc = "Codex: chat" },
-      { "gQ", ":CodexAsk ", desc = "Codex: ask" },
-      { "gI", "<cmd>CodexInterrupt<cr>", desc = "Codex: interrupt" },
-    },
   },
 }
