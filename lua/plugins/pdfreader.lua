@@ -3,7 +3,8 @@
 return {
   {
     "r-pletnev/pdfreader.nvim",
-    lazy = false,
+    event = "BufReadPre *.pdf",
+    cmd = "PDFReader",
     dependencies = {
       "folke/snacks.nvim",
       "nvim-telescope/telescope.nvim",
@@ -11,16 +12,5 @@ return {
     config = function()
       require("pdfreader").setup()
     end,
-    keys = {
-      {
-        "gP",
-        function()
-          require("telescope.builtin").find_files({
-            find_command = { "fd", "--type", "f", "--extension", "pdf" },
-          })
-        end,
-        desc = "打开 PDF",
-      },
-    },
   },
 }
