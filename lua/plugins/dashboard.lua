@@ -37,6 +37,14 @@ return {
     })
   end,
   opts = function(_, opts)
+    -- The Chezmoi extra replaces this action. Keep Config aligned with <leader>fc.
+    for _, item in ipairs(opts.config.center) do
+      if item.key == "c" then
+        item.action = "lua LazyVim.pick.config_files()()"
+        break
+      end
+    end
+
     -- ANSI Shadow, the FIGlet font used in the upstream header.
     local logo = [[
 ██╗   ██╗███████╗ ██████╗ ██████╗ ██████╗ ███████╗

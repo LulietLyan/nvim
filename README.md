@@ -742,7 +742,7 @@ mini.pairs 在插入模式和命令行模式中补齐括号和引号。输入 <k
 | 按键 | 模式 | 操作 |
 | --- | --- | --- |
 | <kbd>&lt;CR&gt;</kbd> | N | 执行当前菜单项 |
-| <kbd>c</kbd> | N | 打开配置文件选择器 |
+| <kbd>c</kbd> | N | 查找 Neovim 配置文件，与 <kbd>Space fc</kbd> 相同 |
 | <kbd>f</kbd> | N | 查找项目文件 |
 | <kbd>g</kbd> | N | 搜索项目文本 |
 | <kbd>l</kbd> | N | 插件管理 |
