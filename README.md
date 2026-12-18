@@ -29,7 +29,7 @@
 <tr><th>编辑与导航</th><th>开发工具</th><th>专用界面</th></tr>
 <tr><td><a href="#windows">窗口与标签页</a><br><a href="#buffers">缓冲区与会话</a><br><a href="#edit">编辑与文本对象</a><br><a href="#native">Vim 常用操作</a></td>
 <td><a href="#diag">诊断与 TODO</a><br><a href="#debug">调试</a> · <a href="#tests">测试</a><br><a href="#completion">补全与片段</a><br><a href="#ui">界面与消息</a></td>
-<td><a href="#pick">选择器与文件树</a><br><a href="#panels">启动页与插件面板</a><br><a href="#langs">文件类型与 REPL</a><br><a href="#tools">Codex、PDF 与命令</a></td></tr>
+<td><a href="#pick">选择器与文件树</a><br><a href="#panels">启动页与插件面板</a><br><a href="#langs">文件类型与 REPL</a><br><a href="#tools">Codex、PDF、EPUB 与命令</a></td></tr>
 </table>
 
 <a name="files"></a>
@@ -1137,7 +1137,7 @@ Markdown 用 <kbd>Space cp</kbd> 切换浏览器预览，用 <kbd>Space um</kbd>
 
 <a name="tools"></a>
 
-## Codex、PDF 与其他工具
+## Codex、PDF、EPUB 与其他工具
 
 Codex 使用 Ex 命令，保留 <kbd>gI</kbd> 跳实现和 <kbd>gK</kbd> 看签名。需要本机可执行的 codex CLI。
 
@@ -1150,9 +1150,12 @@ Codex 使用 Ex 命令，保留 <kbd>gI</kbd> 跳实现和 <kbd>gK</kbd> 看签�
 | `:ASToggle` | 切换自动保存 |
 | `:IBLEnable`、`:IBLToggle` | 启用或切换 indent-blankline 缩进线 |
 | `:PDFReader showBookmarks`、`:PDFReader showToc` | 查看 PDF 书签或目录 |
+| `:EpubOpen 文件.epub` | 打开 EPUB |
 | `:Mason`、`:ConformInfo` | 查看外部工具或检查当前文件的格式化器 |
 
 用 <code>:edit 文件.pdf</code> 打开 PDF。缓冲区内 <kbd>n</kbd> 下一页，<kbd>p</kbd> 上一页，<kbd>z</kbd> 放大，<kbd>q</kbd> 缩小，<kbd>e</kbd> 还原缩放。PDF 阅读依赖 ImageMagick 和 Poppler。
+
+用 <code>:edit 文件.epub</code> 或 <code>:EpubOpen 文件.epub</code> 打开 EPUB。缓冲区内 <kbd>]c</kbd> 下一章，<kbd>[c</kbd> 上一章，<kbd>gt</kbd> 打开目录，光标在图片行时 <kbd>gi</kbd> 用系统程序打开图片。EPUB 阅读依赖 unzip。
 
 <a name="install"></a>
 
