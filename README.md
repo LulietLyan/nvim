@@ -282,7 +282,7 @@ Snacks 终端内的局部键位如下。
 
 ## 代码、格式化与 LSP
 
-LSP 键在语言服务器连接并声明相应能力后生效。TypeScript 的 vtsls 会将 <kbd>gD</kbd> 用于跳到源码定义。
+LSP 键在语言服务器连接并声明相应能力后生效。TypeScript 的 vtsls 会将 <kbd>gD</kbd> 用于跳到源码定义。Go 使用 PATH 中的 gopls，Lua、Python、C/C++、TypeScript 等由 Mason 安装语言服务器；<kbd>gd</kbd> 跳转到定义，<kbd>gI</kbd> 或 <kbd>gri</kbd> 跳转到实现。
 
 | 按键 | 模式 | 操作 |
 | --- | --- | --- |
@@ -552,7 +552,7 @@ mini.pairs 在插入模式和命令行模式中补齐括号和引号。输入 <k
 | <kbd>yy</kbd> | N | 复制当前行 |
 | <kbd>zz / zt / zb</kbd> | N | 把当前行移到屏幕中间、顶部或底部 |
 
-可用 <code>:help index</code> 查询 Neovim 内置命令。通过 SSH 使用支持 OSC 52 的终端时，普通 yank 会发送到本地剪贴板。
+可用 <code>:help index</code> 查询 Neovim 内置命令。通过 SSH 登录时，普通 yank 与 <kbd>"+y</kbd>、<kbd>"*y</kbd> 都会通过 OSC 52 同步到**本地登录终端所在机器**（Windows 或 macOS）的系统剪贴板，而不是远程服务器的剪贴板。Windows Terminal、iTerm2、WezTerm、Kitty 等终端支持 OSC 52；在服务器的 tmux 中使用时，需在 tmux 中启用 <code>set -g allow-passthrough on</code>。
 
 <a name="pick"></a>
 
