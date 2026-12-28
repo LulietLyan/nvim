@@ -9,7 +9,18 @@ return {
       codelens = {
         enabled = false,
       },
+      setup = {
+        gopls = function(_, opts)
+          -- Use the gopls available on PATH instead of Mason's package, whose
+          -- latest release may require a newer Go toolchain than the host has.
+          -- gopls provides gd (definition) and gI (implementation) for Go.
+          vim.lsp.config("gopls", opts)
+          vim.lsp.enable("gopls")
+          return true
+        end,
+      },
       servers = {
+        gopls = {},
         lua_ls = {
           settings = {
             Lua = {
