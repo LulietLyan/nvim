@@ -28,10 +28,4 @@ return {
     -- Avoid setup() here: it applies this colorscheme immediately.
     config = function() end,
   },
-  {
-    "LazyVim/LazyVim",
-    opts = {
-      colorscheme = "green",
-    },
-  },
 }
